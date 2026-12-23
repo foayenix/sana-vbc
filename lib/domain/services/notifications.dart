@@ -1,7 +1,8 @@
 /// Notifications service for TrueDay
 library;
 
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart' hide Day;
+import 'package:timezone/timezone.dart' as tz;
 import '../../core/constants.dart';
 import '../../core/either.dart';
 import '../../core/errors.dart';
@@ -316,30 +317,11 @@ class NotificationsService {
 
   /// Convert DateTime to TZDateTime (for scheduling)
   /// Note: In production, use proper timezone package
-  TZDateTime _toTZDateTime(DateTime dateTime) {
+  tz.TZDateTime _toTZDateTime(DateTime dateTime) {
     // For now, we'll use local time
     // In production, implement proper timezone conversion
-    final location = getLocation('UTC'); // Placeholder
-    return TZDateTime.from(dateTime, location);
+    final location = tz.UTC;
+    return tz.TZDateTime.from(dateTime, location);
   }
 }
 
-// Stub for timezone location (would use actual timezone package in production)
-dynamic getLocation(String name) {
-  // This is a placeholder - in production use proper timezone package
-  return null;
-}
-
-class TZDateTime extends DateTime {
-  TZDateTime.from(DateTime dateTime, dynamic location)
-      : super(
-          dateTime.year,
-          dateTime.month,
-          dateTime.day,
-          dateTime.hour,
-          dateTime.minute,
-          dateTime.second,
-          dateTime.millisecond,
-          dateTime.microsecond,
-        );
-}

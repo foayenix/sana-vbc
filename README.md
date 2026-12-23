@@ -78,8 +78,7 @@ lib/
 
 ### Prerequisites
 
-- Flutter SDK 3.x or later
-- Dart SDK 3.x or later
+- Flutter SDK 3.50 or newer (tested with 3.50.4)
 - Android Studio / Xcode (for platform builds)
 
 ### Installation
@@ -93,6 +92,11 @@ lib/
 2. **Install dependencies**:
    ```bash
    flutter pub get
+   ```
+
+   For iOS, create the rest of the Xcode project first (first time only):
+   ```bash
+   flutter create --platforms=ios .
    ```
 
 3. **Generate code** (for Drift and other code generation):

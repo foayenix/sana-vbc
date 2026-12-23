@@ -1,8 +1,9 @@
 /// Riverpod providers for state management
 library;
 
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart' hide Day;
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import '../core/constants.dart';
 import '../core/either.dart';
 import '../data/db/dao_block.dart';
 import '../data/db/dao_day.dart';
